@@ -1,0 +1,181 @@
+# Project Configuration
+# Satellite Imagery-Based Property Valuation
+
+# Training Configuration
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_epochs: 100
+  early_stopping_patience: 15
+  scheduler_type: "reduce_on_plateau"  # Options: reduce_on_plateau, cosine, step
+  optimizer: "adamw"  # Options: adam, adamw, sgd
+  
+  # Mixed precision training
+  use_mixed_precision: true
+  gradient_clipping: 1.0
+
+# Model Architecture
+model:
+  # Image processing
+  image_architecture: "resnet50"  # Options: resnet50, efficientnet_b0, densenet121
+  image_feature_dim: 512
+  image_size: [224, 224]
+  
+  # Tabular processing
+  tabular_feature_dim: 128
+  tabular_hidden_dims: [256, 128, 64]
+  
+  # Fusion
+  fusion_method: "concat"  # Options: concat, attention, bilinear
+  fusion_hidden_dims: [256, 128]
+  
+  # Regularization
+  dropout_rate: 0.2
+  batch_norm: true
+
+# Data Configuration
+data:
+  # Paths
+  train_file: "train(1)(train(1)).csv"
+  test_file: "test2(test(1)).csv"
+  
+  # Splits
+  validation_split: 0.2
+  random_state: 42
+  
+  # Image settings
+  image_dir: "data/images"
+  image_config:
+    width: 224
+    height: 224
+    zoom: 18
+    format: "jpg"
+    
+  # Feature engineering
+  feature_engineering:
+    create_age_features: true
+    create_ratio_features: true
+    create_interaction_features: true
+    geographic_clustering: true
+    num_clusters: 20
+
+# Image Augmentation
+augmentation:
+  # Geometric transformations
+  horizontal_flip: 0.5
+  vertical_flip: 0.3
+  rotation_90: 0.5
+  shift_scale_rotate:
+    shift_limit: 0.1
+    scale_limit: 0.1
+    rotate_limit: 15
+    probability: 0.5
+  
+  # Color transformations
+  brightness_contrast:
+    brightness_limit: 0.2
+    contrast_limit: 0.2
+    probability: 0.5
+  
+  hue_saturation:
+    hue_shift_limit: 10
+    sat_shift_limit: 20
+    val_shift_limit: 10
+    probability: 0.3
+  
+  # Noise and blur
+  gaussian_noise:
+    var_limit: [10, 30]
+    probability: 0.2
+  
+  gaussian_blur:
+    blur_limit: 3
+    probability: 0.2
+
+# Preprocessing
+preprocessing:
+  # Scaling
+  feature_scaler: "standard"  # Options: standard, robust, minmax
+  target_transform: "none"    # Options: none, log, log1p, sqrt
+  
+  # Outlier handling
+  remove_outliers: false
+  outlier_method: "iqr"  # Options: iqr, zscore
+  outlier_threshold: 3.0
+  
+  # Missing values
+  fill_method: "median"  # Options: mean, median, mode, drop
+
+# Hardware Configuration
+hardware:
+  device: "auto"  # Options: cuda, cpu, auto
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+
+# Logging and Monitoring
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/training.log"
+  save_metrics: true
+  plot_training_curves: true
+  
+  # Weights & Biases integration
+  wandb:
+    enabled: false
+    project: "property-valuation"
+    tags: ["multimodal", "real-estate", "computer-vision"]
+
+# Explainability
+explainability:
+  # Grad-CAM settings
+  gradcam:
+    target_layers: ["layer4", "avgpool"]
+    alpha: 0.5
+    colormap: "jet"
+  
+  # Feature importance
+  feature_importance:
+    method: "permutation"  # Options: permutation, shap
+    n_samples: 100
+  
+  # Sample analysis
+  explain_samples: 5
+  save_visualizations: true
+
+# Model Saving
+model_saving:
+  save_best_only: true
+  save_format: "pytorch"  # Options: pytorch, onnx
+  checkpoint_frequency: 10  # Save every N epochs
+  
+  # Model versioning
+  version_tag: "v1.0"
+  save_optimizer_state: true
+  save_scheduler_state: true
+
+# API Keys (loaded from environment)
+api_keys:
+  google_maps: "${GOOGLE_MAPS_API_KEY}"
+  mapbox: "${MAPBOX_ACCESS_TOKEN}"
+
+# Advanced Settings
+advanced:
+  # Distributed training
+  distributed:
+    enabled: false
+    backend: "nccl"
+    world_size: 1
+    rank: 0
+  
+  # Model optimization
+  optimization:
+    compile_model: false  # PyTorch 2.0 compile
+    channels_last: false  # Memory layout optimization
+    
+  # Profiling
+  profiling:
+    enabled: false
+    profile_memory: true
+    profile_shapes: true

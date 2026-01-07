@@ -1,0 +1,30 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.next/
+# Python / ML
+.venv/
+__pycache__/
+*.pyc
+
+# Data & models
+data/
+datasets/
+notebooks/data/
+notebooks/models/
+
+# Large files
+*.tif
+*.jpg
+*.png
+*.npy
+*.pt
+*.pth
+*.h5
+*.ckpt
+
+# Jupyter
+.ipynb_checkpoints/
