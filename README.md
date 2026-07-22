@@ -26,6 +26,20 @@ This project approaches property valuation as a multimodal machine learning prob
 
 The codebase separates data fetching, image processing, model definitions, training utilities, and explainability. Notebook workflows sit on top of these modules for preprocessing and model training experiments.
 
+## Architecture Diagram
+
+```mermaid
+flowchart TD
+  Property["Property and Location Data"] --> Fetcher["Data Fetcher"]
+  Imagery["Satellite Imagery"] --> ImagePipeline["Image Processing"]
+  Fetcher --> Tabular["Tabular Feature Engineering"]
+  ImagePipeline --> VisionFeatures["Visual Feature Extraction"]
+  Tabular --> Models["Valuation Models"]
+  VisionFeatures --> Models
+  Models --> Explain["SHAP and LIME Explainability"]
+  Explain --> Valuation["Property Value Insights"]
+```
+
 ## Technology Stack
 
 - PyTorch and torchvision for image modeling.
