@@ -29,26 +29,27 @@ The codebase separates data fetching, image processing, model definitions, train
 ## Architecture Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 55, "rankSpacing": 70, "curve": "basis"}, "themeVariables": {"fontSize": "16px", "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"}}}%%
 flowchart TD
-  Property["Property and Location Data"] --> Fetcher["Data Fetcher"]
+  Property["Property and<br/>Location Data"] --> Fetcher["Data Fetcher"]
   Imagery["Satellite Imagery"] --> ImagePipeline["Image Processing"]
   Fetcher --> Tabular["Tabular Feature Engineering"]
   ImagePipeline --> VisionFeatures["Visual Feature Extraction"]
   Tabular --> Models["Valuation Models"]
   VisionFeatures --> Models
-  Models --> Explain["SHAP and LIME Explainability"]
+  Models --> Explain["SHAP and<br/>LIME Explainability"]
   Explain --> Valuation["Property Value Insights"]
 
-  classDef inputs fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:2px;
-  classDef process fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:2px;
-  classDef data fill:#CCFBF1,stroke:#0D9488,color:#134E4A,stroke-width:2px;
-  classDef agent fill:#FCE7F3,stroke:#DB2777,color:#831843,stroke-width:2px;
-  classDef output fill:#FEF9C3,stroke:#CA8A04,color:#713F12,stroke-width:2px;
+  classDef inputs fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:2.5px;
+  classDef process fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:2.5px;
+  classDef data fill:#CCFBF1,stroke:#0D9488,color:#134E4A,stroke-width:2.5px;
+  classDef agent fill:#FCE7F3,stroke:#DB2777,color:#831843,stroke-width:2.5px;
+  classDef output fill:#FEF9C3,stroke:#CA8A04,color:#713F12,stroke-width:2.5px;
   class Property,Imagery inputs;
   class Fetcher,ImagePipeline,Tabular,VisionFeatures,Explain process;
   class Models data;
   class Valuation output;
-  linkStyle default stroke:#475569,stroke-width:2px;
+  linkStyle default stroke:#475569,stroke-width:2.5px;
 ```
 
 ## Technology Stack
